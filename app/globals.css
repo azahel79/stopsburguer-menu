@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/*
+  Tokens ported 1:1 from design-app/stitch_stop_burgers_digital_menu/
+  safety_first_urban_diner/DESIGN.md (colors, typography, spacing, radii).
+  One deliberate addition: --color-price / --color-on-price, the literal
+  "Alert Red #C41E1E" the spec's prose calls for but the generated Material
+  palette never actually wired to prices. See plan normalization #1.
+*/
+@theme {
+  /* Colors — Material 3 dark tokens from DESIGN.md */
+  --color-surface: #151311;
+  --color-surface-dim: #151311;
+  --color-surface-bright: #3c3936;
+  --color-surface-container-lowest: #100e0c;
+  --color-surface-container-low: #1d1b19;
+  --color-surface-container: #211f1d;
+  --color-surface-container-high: #2c2927;
+  --color-surface-container-highest: #373432;
+  --color-on-surface: #e8e1dd;
+  --color-on-surface-variant: #d3c5ac;
+  --color-inverse-surface: #e8e1dd;
+  --color-inverse-on-surface: #33302d;
+  --color-outline: #9c8f79;
+  --color-outline-variant: #4f4633;
+  --color-surface-tint: #f9bd21;
+  --color-primary: #ffc94f;
+  --color-on-primary: #402d00;
+  --color-primary-container: #e6ac00;
+  --color-on-primary-container: #5c4300;
+  --color-inverse-primary: #795900;
+  --color-secondary: #ffb689;
+  --color-on-secondary: #512300;
+  --color-secondary-container: #a74f00;
+  --color-on-secondary-container: #ffe3d3;
+  --color-tertiary: #ffc2bb;
+  --color-on-tertiary: #690005;
+  --color-tertiary-container: #ff9a8f;
+  --color-on-tertiary-container: #93000a;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed: #ffdfa0;
+  --color-primary-fixed-dim: #f9bd21;
+  --color-on-primary-fixed: #261a00;
+  --color-on-primary-fixed-variant: #5c4300;
+  --color-secondary-fixed: #ffdbc8;
+  --color-secondary-fixed-dim: #ffb689;
+  --color-on-secondary-fixed: #311300;
+  --color-on-secondary-fixed-variant: #743500;
+  --color-tertiary-fixed: #ffdad6;
+  --color-tertiary-fixed-dim: #ffb4ab;
+  --color-on-tertiary-fixed: #410002;
+  --color-on-tertiary-fixed-variant: #93000a;
+  --color-background: #151311;
+  --color-on-background: #e8e1dd;
+  --color-surface-variant: #373432;
+
+  /* Brand accents named directly from the DESIGN.md prose */
+  --color-cream: #f5f5dc;
+  --color-price: #c41e1e;
+  --color-on-price: #f5f5dc;
+
+  /* Typography */
+  --font-headline-xl: var(--font-anton);
+  --font-headline-lg: var(--font-anton);
+  --font-headline-lg-mobile: var(--font-anton);
+  --font-headline-md: var(--font-anton);
+  --font-label-xl: var(--font-anton);
+  --font-body-lg: var(--font-oswald);
+  --font-body-md: var(--font-oswald);
+  --font-label-md: var(--font-jetbrains-mono);
+
+  --text-headline-xl: 64px;
+  --text-headline-xl--line-height: 1.1;
+  --text-headline-xl--letter-spacing: 0.02em;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg-mobile: 32px;
+  --text-headline-lg-mobile--line-height: 1.2;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 1.2;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.5;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.4;
+  --text-label-xl: 28px;
+  --text-label-xl--line-height: 1;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 1;
+  --text-label-md--font-weight: 700;
+
+  /* Radii — following the sm/DEFAULT/md/lg/xl/full progression documented
+     in DESIGN.md (the exported code.html's borderRadius scale mislabeled
+     "full" as 0.75rem instead of a pill shape; this fixes that). */
+  --radius-sm: 0.125rem;
+  --radius: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter: 16px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 48px;
+  --spacing-hazard-stripe-width: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Signage system utilities (from the Stitch code.html) ---------- */
+
+@keyframes hazard-march {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 0;
+  }
+}
+
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-primary),
+    var(--color-primary) 10px,
+    var(--color-surface) 10px,
+    var(--color-surface) 20px
+  );
+  animation: hazard-march 1.4s linear infinite;
+}
+
+/* Self-hosted stand-ins for the external transparenttextures.com images the
+   Stitch export referenced — same tactile idea, no network dependency. */
+.metal-texture {
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.carbon-texture {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.35) 0,
+      rgba(0, 0, 0, 0.35) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.screws-container {
+  position: relative;
+}
+
+.screws-container::before,
+.screws-container::after,
+.screws-container .screw-bottom-left,
+.screws-container .screw-bottom-right {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-outline);
+  border-radius: 50%;
+  border: 1px solid var(--color-surface);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.screws-container::before {
+  top: 4px;
+  left: 4px;
+}
+
+.screws-container::after {
+  top: 4px;
+  right: 4px;
+}
+
+.screws-container .screw-bottom-left {
+  bottom: 4px;
+  left: 4px;
+}
+
+.screws-container .screw-bottom-right {
+  bottom: 4px;
+  right: 4px;
+}
+
+/* Octagonal "stop sign" cut used by PriceBadge */
+.price-badge-stop {
+  clip-path: polygon(
+    30% 0%,
+    70% 0%,
+    100% 30%,
+    100% 70%,
+    70% 100%,
+    30% 100%,
+    0% 70%,
+    0% 30%
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Per-category backgrounds — the saturated DESIGN.md hex values (Alert Red
+   #C41E1E, Burnt Orange #B85C10, Safety Yellow #E6AC00), not the pale
+   Material-3 "on-X-friendly" tints, so each category reads with the same
+   punch as the original menu-template photos instead of a faint tint over
+   near-black. Content cards keep their own solid surface color, so none of
+   this touches text legibility. */
+.category-bg-pizzas {
+  background-image: linear-gradient(165deg, #6b1414 0%, #8a3a12 32%, #1a1008 78%);
+}
+
+.category-bg-hamburguesas {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgb(181 122 16 / 30%), transparent 60%),
+    linear-gradient(165deg, #3a2414 0%, #241708 55%, #141210 100%);
+}
+
+.category-bg-chicken-zone {
+  background-image: linear-gradient(165deg, #8a5c08 0%, #b57a10 30%, #2a1c08 82%);
+}
+
+.category-bg-snacks {
+  background-image: linear-gradient(165deg, #7a2e10 0%, #4a1810 48%, #1a1008 88%);
+}
+
+.category-bg-pastas-ensaladas {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgb(139 42 20 / 22%), transparent 60%),
+    linear-gradient(165deg, #2e1c10 0%, #1c130a 55%, #141210 100%);
+}
+
+.category-bg-fries {
+  background-image: linear-gradient(165deg, #7a5c10 0%, #4a3808 50%, #1a1408 88%);
+}
+
+.category-bg-hot-dog-jumbo {
+  background-image: linear-gradient(165deg, #6b1010 0%, #2a0808 50%, #100604 88%);
+}
+
+.category-bg-paquetes {
+  background-image:
+    radial-gradient(circle at 50% 15%, rgb(230 172 0 / 28%), transparent 55%),
+    linear-gradient(180deg, #100e0c 0%, #0c0a08 100%);
+}
+
+/* Per-category edge color for SideNav rows — a solid pick from each
+   category's own gradient (see category-bg-* above), so the sidebar reads
+   as a color map of the whole menu instead of a flat gray list. */
+.category-edge-pizzas {
+  border-left-color: #c41e1e;
+}
+
+.category-edge-hamburguesas {
+  border-left-color: #b85c10;
+}
+
+.category-edge-chicken-zone {
+  border-left-color: #e6ac00;
+}
+
+.category-edge-snacks {
+  border-left-color: #d9491f;
+}
+
+.category-edge-pastas-ensaladas {
+  border-left-color: #8a5a3a;
+}
+
+.category-edge-fries {
+  border-left-color: #e0a716;
+}
+
+.category-edge-hot-dog-jumbo {
+  border-left-color: #8a1414;
+}
+
+.category-edge-paquetes {
+  border-left-color: #e6ac00;
+}
+
+/* Hero — a red/gold glow behind the logo plus a faint oversized hazard
+   pattern, so the start of the app doesn't read as an empty black screen. */
+.hero-glow {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 18%, rgb(230 172 0 / 20%), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% 5%, rgb(196 30 30 / 22%), transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      rgb(255 201 79 / 4%) 0 40px,
+      transparent 40px 80px
+    );
+}
+
+/* Material Symbols Outlined — loaded in app/layout.tsx via <link> */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}

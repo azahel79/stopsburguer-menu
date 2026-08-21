@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Snacks Menu - Chicken Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@700&amp;family=Oswald:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#9c8f79",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-on-surface": "#33302d",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#ffe3d3",
+                        "surface-tint": "#f9bd21",
+                        "secondary-container": "#a74f00",
+                        "surface": "#151311",
+                        "primary": "#ffc94f",
+                        "on-tertiary-container": "#93000a",
+                        "surface-container-low": "#1d1b19",
+                        "on-background": "#e8e1dd",
+                        "on-surface": "#e8e1dd",
+                        "surface-container-lowest": "#100e0c",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container-high": "#2c2927",
+                        "primary-fixed-dim": "#f9bd21",
+                        "surface-dim": "#151311",
+                        "inverse-surface": "#e8e1dd",
+                        "secondary-fixed-dim": "#ffb689",
+                        "tertiary-container": "#ff9a8f",
+                        "on-primary-fixed": "#261a00",
+                        "surface-bright": "#3c3936",
+                        "on-secondary-fixed": "#311300",
+                        "primary-fixed": "#ffdfa0",
+                        "surface-container-highest": "#373432",
+                        "background": "#151311",
+                        "error-container": "#93000a",
+                        "secondary": "#ffb689",
+                        "outline-variant": "#4f4633",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#d3c5ac",
+                        "surface-container": "#211f1d",
+                        "on-tertiary": "#690005",
+                        "tertiary": "#ffc2bb",
+                        "on-error": "#690005",
+                        "on-primary-container": "#5c4300",
+                        "tertiary-fixed": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-primary": "#402d00",
+                        "on-tertiary-fixed-variant": "#93000a",
+                        "inverse-primary": "#795900",
+                        "surface-variant": "#373432",
+                        "on-secondary-fixed-variant": "#743500",
+                        "primary-container": "#e6ac00",
+                        "on-secondary": "#512300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "hazard-stripe-width": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-md": ["Anton"],
+                        "body-lg": ["Oswald"],
+                        "headline-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "label-xl": ["Anton"],
+                        "body-md": ["Oswald"],
+                        "headline-xl": ["Anton"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-xl": ["28px", { "lineHeight": "1", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hazard-pattern {
+            background: repeating-linear-gradient(45deg, #ffc94f, #ffc94f 10px, #151311 10px, #151311 20px);
+        }
+        .brushed-metal {
+            background-image: url('https://www.transparenttextures.com/patterns/brushed-alum.png');
+        }
+        .dotted-leader {
+            flex-grow: 1;
+            border-bottom: 3px dotted #9c8f79;
+            margin: 0 8px;
+            position: relative;
+            top: -6px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col md:flex-row overflow-x-hidden pt-24 pb-28 md:pt-0 md:pb-0">
+<!-- Mobile Top App Bar (Destination) -->
+<header class="fixed top-0 w-full z-50 flex flex-col pt-2 pb-4 px-margin-mobile bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')] bg-surface border-b-4 border-primary shadow-[0_4px_0_0_#000000] md:hidden">
+<div class="flex justify-between items-center w-full">
+<button aria-label="Menu" class="text-primary p-2 hover:bg-outline-variant rounded transition-colors">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary tracking-wider uppercase text-center flex-1">PIZZA GRANDE (1/08)</h1>
+<button aria-label="Search" class="text-primary p-2 hover:bg-outline-variant rounded transition-colors">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">search</span>
+</button>
+</div>
+</header>
+<!-- Desktop Side Navigation -->
+<aside class="hidden md:flex flex-col w-72 h-screen py-8 bg-surface-container-highest bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] rounded-r-none border-r-4 border-outline shadow-[8px_0_0_0_#000000] sticky top-0 shrink-0 z-40">
+<div class="px-6 mb-8 border-b-4 border-primary pb-4">
+<h2 class="font-headline-lg text-primary uppercase tracking-tight">MENU CATEGORIES</h2>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">local_pizza</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">PIZZAS</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">lunch_dining</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">BURGERS</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">detector</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">HOT DOGS</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">stream</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">CHICKEN</span>
+</a>
+<!-- Active State Navigation -->
+<a class="flex items-center gap-4 p-4 bg-primary text-on-primary font-bold border-2 border-on-surface scale-95 shadow-[4px_4px_0_0_#000000] transition-transform origin-left rounded" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">fastfood</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">SNACKS</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">restaurant</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">FRIES</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">spoke</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">PASTAS</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface border-b border-outline-variant hover:bg-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">confirmation_number</span>
+<span class="font-label-xl text-label-xl uppercase tracking-wide">PROMOS</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-h-screen relative overflow-hidden bg-surface bg-[url('https://www.transparenttextures.com/patterns/rusty-metal.png')]">
+<!-- Header Section with Hazard Border -->
+<div class="relative w-full hazard-pattern h-8 border-b-4 border-black"></div>
+<div class="flex-1 p-margin-mobile md:p-margin-desktop w-full max-w-5xl mx-auto flex flex-col gap-8 relative z-10">
+<!-- Category Header Title -->
+<div class="flex flex-col md:flex-row items-center gap-6 border-b-4 border-primary pb-6 mb-4">
+<div class="w-32 h-32 md:w-48 md:h-48 shrink-0 bg-primary p-2 border-4 border-black shadow-[8px_8px_0_0_#000000] rotate-3 relative overflow-hidden flex items-center justify-center">
+<img alt="Snacks Icon" class="w-full h-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEenTxKY5qlfN6CvED_IWV3u7kQST6QiPvlsC7GVAXX7pWO5sy-03z4FlbNsfZszOx7KjTkouwKFi7NgxNRVJNPLdtHi4t35qf9x-4T13Y4n7-9clUGOeMfV7tn_9FCXVFvx0Vj95xzRzo5F9TxiRbBYHDu1zfu-jyHx8ocJWgRERi0OS-HHeEv0rD_llJuy50_Rw0vRcfu8DCeIyeCLxk-_ShLEwi82saxMA1KgXn_86feiOkLRA6RHPTnRR6dSSD28k"/>
+<!-- Screw heads -->
+<div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-black"></div>
+<div class="absolute top-1 right-1 w-2 h-2 rounded-full bg-black"></div>
+<div class="absolute bottom-1 left-1 w-2 h-2 rounded-full bg-black"></div>
+<div class="absolute bottom-1 right-1 w-2 h-2 rounded-full bg-black"></div>
+</div>
+<div class="text-center md:text-left flex-1">
+<h2 class="font-headline-xl text-headline-xl text-primary uppercase tracking-tighter drop-shadow-[4px_4px_0_rgba(0,0,0,1)]">SNACKS</h2>
+<p class="font-label-md text-label-md text-primary mt-2 bg-black inline-block px-3 py-1 border border-primary">CATEGORY 04/08</p>
+</div>
+</div>
+<!-- Bento Grid Layout for Menu Items -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter relative">
+<!-- Background decorative elements -->
+<div class="absolute -right-12 top-20 text-9xl text-surface-container-high opacity-20 font-headline-xl pointer-events-none select-none rotate-90 hidden md:block">SNACKS</div>
+<!-- Main Menu List Card -->
+<div class="col-span-1 md:col-span-12 bg-surface-container-high brushed-metal p-6 border-2 border-black shadow-[8px_8px_0_0_#000000] relative">
+<!-- Industrial Corner Rivets -->
+<div class="absolute top-2 left-2 w-3 h-3 rounded-full bg-surface-container-lowest border border-outline"></div>
+<div class="absolute top-2 right-2 w-3 h-3 rounded-full bg-surface-container-lowest border border-outline"></div>
+<div class="absolute bottom-2 left-2 w-3 h-3 rounded-full bg-surface-container-lowest border border-outline"></div>
+<div class="absolute bottom-2 right-2 w-3 h-3 rounded-full bg-surface-container-lowest border border-outline"></div>
+<ul class="space-y-6 mt-4 relative z-10 flex flex-col w-full max-w-3xl mx-auto">
+<!-- Item 1 -->
+<li class="flex items-end w-full group">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0">Dedos de Queso</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$85</span>
+</li>
+<!-- Item 2 -->
+<li class="flex items-end w-full group">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0">Nuggets</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$69</span>
+</li>
+<!-- Item 3 -->
+<li class="flex items-end w-full group">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0">Aros de Cebolla</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$75</span>
+</li>
+<!-- Item 4 -->
+<li class="flex items-end w-full group">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0">Nachos</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$59</span>
+</li>
+<!-- Item 5 - Complex Item -->
+<li class="flex flex-col w-full group mt-8">
+<div class="flex items-end w-full">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0 flex items-center gap-2">
+                                    Nachos Stop
+                                    <span class="bg-error text-on-error font-label-md px-2 py-1 border border-black text-xs hidden md:inline-block">POPULAR</span>
+</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$79</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1 pl-4 border-l-2 border-primary max-w-md">Tocino, jalapeño y chedar</p>
+</li>
+<!-- Item 6 - Complex Item -->
+<li class="flex flex-col w-full group mt-6">
+<div class="flex items-end w-full">
+<span class="font-headline-lg-mobile md:font-headline-lg text-primary uppercase tracking-tight shrink-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">local_fire_department</span>
+                                    Nachos Super Stop
+                                </span>
+<div class="dotted-leader border-primary"></div>
+<span class="font-headline-md text-on-primary bg-primary px-3 py-1 border-2 border-black shrink-0 shadow-[4px_4px_0_0_#000000]">$99</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1 pl-4 border-l-2 border-primary max-w-md">Nachos, tocino, carne molida, jalapeño y chedar</p>
+</li>
+<!-- Item 7 - Complex Item -->
+<li class="flex flex-col w-full group mt-8">
+<div class="flex items-end w-full">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0">Cheese Pops</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$75</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1 pl-4 border-l-2 border-primary max-w-xl text-sm md:text-base">Deditos de pan rellenos de queso espolvoreados con parmesano y acompañados de salsa de pizza.</p>
+</li>
+<!-- Item 8 - Complex Item -->
+<li class="flex flex-col w-full group mt-6">
+<div class="flex items-end w-full">
+<span class="font-headline-lg-mobile md:font-headline-lg text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors shrink-0">Salchi Pops</span>
+<div class="dotted-leader"></div>
+<span class="font-headline-md text-primary bg-on-tertiary-fixed px-3 py-1 border-2 border-primary shrink-0 shadow-[2px_2px_0_0_#000000]">$75</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1 pl-4 border-l-2 border-primary max-w-xl text-sm md:text-base">Deditos de pan rellenos de salchicha espolvoreados con parmesano y acompañados de salsa de pizza.</p>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom decorative hazard border -->
+<div class="w-full hazard-pattern h-4 border-t-2 border-b-2 border-black mt-8"></div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation Bar (Destination) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 bg-surface-container bg-[repeating-linear-gradient(45deg,#ffc94f,#ffc94f_10px,#151311_10px,#151311_20px)] border-t-4 border-primary shadow-[0_-4px_0_0_#000000] h-20 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant flex-1 hover:brightness-110 transition-all duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">call</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">CALL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant flex-1 hover:brightness-110 transition-all duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">location_on</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">LOCATION</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant flex-1 hover:brightness-110 transition-all duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">chat</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">WHATSAPP</span>
+</a>
+</nav>
+<!-- Interactive script for button press effect -->
+<script>
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mousedown', function() {
+                if(this.classList.contains('shadow-[4px_4px_0_0_#000000]') || this.classList.contains('shadow-[8px_8px_0_0_#000000]')) {
+                    this.style.transform = 'translate(4px, 4px)';
+                    this.style.boxShadow = 'none';
+                }
+            });
+            el.addEventListener('mouseup', function() {
+                if(this.classList.contains('shadow-[4px_4px_0_0_#000000]') || this.classList.contains('shadow-[8px_8px_0_0_#000000]')) {
+                    this.style.transform = '';
+                    this.style.boxShadow = '';
+                }
+            });
+            el.addEventListener('mouseleave', function() {
+                if(this.classList.contains('shadow-[4px_4px_0_0_#000000]') || this.classList.contains('shadow-[8px_8px_0_0_#000000]')) {
+                    this.style.transform = '';
+                    this.style.boxShadow = '';
+                }
+            });
+        });
+    </script>
+</body></html>

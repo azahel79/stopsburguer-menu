@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stop Burgers &amp; Pizza - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@700&amp;family=Oswald:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .repeating-linear-gradient-45 {
+                background-image: repeating-linear-gradient(45deg, #000 0, #000 16px, #ffc94f 16px, #ffc94f 32px);
+            }
+            .brutalist-border {
+                border: 1px solid #000000;
+            }
+            .brutalist-shadow {
+                box-shadow: 4px 4px 0px #000000;
+            }
+            .brutalist-shadow-hover:active {
+                box-shadow: 0px 0px 0px #000000;
+                transform: translate(4px, 4px);
+            }
+            .bg-metal-texture {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "on-tertiary-container": "#93000a",
+                        "on-secondary-container": "#ffe3d3",
+                        "outline": "#9c8f79",
+                        "tertiary-container": "#ff9a8f",
+                        "on-tertiary-fixed-variant": "#93000a",
+                        "surface-bright": "#3c3936",
+                        "on-primary-container": "#5c4300",
+                        "on-secondary-fixed-variant": "#743500",
+                        "surface-container-highest": "#373432",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffdfa0",
+                        "outline-variant": "#4f4633",
+                        "surface-dim": "#151311",
+                        "surface-container": "#211f1d",
+                        "on-primary-fixed": "#261a00",
+                        "on-tertiary": "#690005",
+                        "surface-container-low": "#1d1b19",
+                        "on-surface-variant": "#d3c5ac",
+                        "tertiary": "#ffc2bb",
+                        "inverse-on-surface": "#33302d",
+                        "primary-fixed-dim": "#f9bd21",
+                        "surface-container-high": "#2c2927",
+                        "surface-container-lowest": "#100e0c",
+                        "secondary-fixed-dim": "#ffb689",
+                        "primary-container": "#e6ac00",
+                        "on-surface": "#e8e1dd",
+                        "inverse-surface": "#e8e1dd",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#f9bd21",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "surface-variant": "#373432",
+                        "on-primary": "#402d00",
+                        "secondary": "#ffb689",
+                        "primary": "#ffc94f",
+                        "on-background": "#e8e1dd",
+                        "secondary-container": "#a74f00",
+                        "tertiary-fixed": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "background": "#151311",
+                        "on-secondary-fixed": "#311300",
+                        "on-secondary": "#512300",
+                        "secondary-fixed": "#ffdbc8",
+                        "inverse-primary": "#795900",
+                        "surface": "#151311",
+                        "on-tertiary-fixed": "#410002",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "hazard-stripe-width": "32px",
+                        "unit": "4px",
+                        "margin-desktop": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Anton"],
+                        "label-xl": ["Anton"],
+                        "headline-lg": ["Anton"],
+                        "headline-xl": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Oswald"],
+                        "body-md": ["Oswald"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-xl": ["28px", { "lineHeight": "1", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.4", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-80 z-[60] bg-surface-container-highest flex-col border-r-2 border-outline shadow-2xl">
+<div class="p-6 border-b-2 border-outline brutalist-border relative overflow-hidden bg-surface-container">
+<div class="absolute inset-0 bg-metal-texture pointer-events-none"></div>
+<img class="w-16 h-16 mb-4 brutalist-border" data-alt="A graphic illustration of a stylized, high-contrast urban construction zone menu logo featuring bold typography and gritty textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy3ciCvEUtboPmShDjCPtXzQNYFj3VK9jmaEB9eA15TrxKreNMQfsL56d3UsPsWiInFXJMfMSwNtMc2zNhK5nqnTMn5vIHrp1SCz7saO2Di94gHqN6NZKpTBrahOxu6Hd1FPla_ilRaA4pwF7gUT85JEm8FW64GZGTMSpDIlHV8ONDZMdc3_xlgWkoI0QvnkFP-kE4UpewsvmCssiyTYeORnGeVMriXyUHs_54yKa6zt8e21ljF7ZceQ"/>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase relative z-10">CATEGORIES</h2>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase relative z-10">CONSTRUCTION ZONE</p>
+</div>
+<div class="flex-1 overflow-y-auto py-4 flex flex-col gap-2">
+<a class="bg-primary text-on-primary font-bold p-4 border-l-8 border-on-primary flex items-center gap-4 font-label-xl text-label-xl uppercase transform scale-95 transition-transform brutalist-border mx-2" href="#">
+<span class="material-symbols-outlined text-3xl">lunch_dining</span>
+                01 BURGERS
+            </a>
+<a class="text-on-surface-variant p-4 hover:bg-surface-variant flex items-center gap-4 font-label-xl text-label-xl uppercase transition-colors mx-2 border-l-8 border-transparent" href="#">
+<span class="material-symbols-outlined text-3xl">local_pizza</span>
+                02 PIZZAS
+            </a>
+<a class="text-on-surface-variant p-4 hover:bg-surface-variant flex items-center gap-4 font-label-xl text-label-xl uppercase transition-colors mx-2 border-l-8 border-transparent" href="#">
+<span class="material-symbols-outlined text-3xl">detector</span>
+                03 HOT DOGS
+            </a>
+<a class="text-on-surface-variant p-4 hover:bg-surface-variant flex items-center gap-4 font-label-xl text-label-xl uppercase transition-colors mx-2 border-l-8 border-transparent" href="#">
+<span class="material-symbols-outlined text-3xl">fastfood</span>
+                04 SNACKS
+            </a>
+<a class="text-on-surface-variant p-4 hover:bg-surface-variant flex items-center gap-4 font-label-xl text-label-xl uppercase transition-colors mx-2 border-l-8 border-transparent" href="#">
+<span class="material-symbols-outlined text-3xl">local_drink</span>
+                05 DRINKS
+            </a>
+</div>
+<div class="p-6 border-t-2 border-outline bg-surface-container">
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-4 brutalist-border brutalist-shadow brutalist-shadow-hover transition-all uppercase">
+                ORDER NOW
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:pl-80 pb-16 md:pb-0 relative bg-surface-dim">
+<div class="absolute inset-0 bg-metal-texture pointer-events-none opacity-50 z-0"></div>
+<!-- Hero Section -->
+<section class="flex-1 flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop relative z-10 text-center min-h-[80vh]">
+<!-- Hazard Stripe Bookends (Top) -->
+<div class="absolute top-0 left-0 w-full h-2 repeating-linear-gradient-45"></div>
+<div class="max-w-4xl w-full flex flex-col items-center gap-8">
+<!-- Logo -->
+<div class="relative w-full max-w-2xl px-4 drop-shadow-2xl mb-8">
+<img alt="Stop Burgers &amp; Pizza Logo" class="w-full h-auto object-contain filter drop-shadow-[0_0_15px_rgba(255,201,79,0.2)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFs_LePe0pjudRrE-eEapgMitXSb0tcchJpsVlDYI0aZ6k5LZUM6Z0DviOnjqeGDtHqmgWXSb1mBJpjq2Q7ZsnsyajhZzW2ml434hzrzEqkyj6Dtm3zdrSK9n3VdUSmCg_9wTQypNsjRFyALYQLSzV7QPtS2LbVXnMH6mcs0Fx38-v09Z1a-WCzvzWGayRp2nzFoWFlGmdtNBQlbBEF-M1fF9lu5Ce_IM0DYhqfnTarBalQ3jMTYXMwIt1gbwmqX1aFEo"/>
+</div>
+<!-- Metadata Row -->
+<div class="flex flex-wrap justify-center gap-6 mt-4">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 brutalist-border">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-label-md text-label-md text-on-surface uppercase">12:00 PM - 11:00 PM</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 brutalist-border">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-label-md text-label-md text-on-surface uppercase">Sector Industrial 4</span>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="mt-8 relative group w-full md:w-auto overflow-hidden brutalist-border brutalist-shadow brutalist-shadow-hover transition-all bg-primary">
+<div class="absolute inset-0 repeating-linear-gradient-45 opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<div class="relative z-10 px-12 py-6 flex items-center justify-center gap-4">
+<span class="font-headline-lg text-headline-md md:text-headline-lg text-on-primary uppercase whitespace-nowrap">Ver menú</span>
+<span class="material-symbols-outlined text-on-primary text-4xl">arrow_forward</span>
+</div>
+</button>
+</div>
+<!-- Hazard Stripe Bookends (Bottom) -->
+<div class="absolute bottom-0 left-0 w-full h-2 repeating-linear-gradient-45"></div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-surface-container border-t-4 border-secondary">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary hover:text-on-secondary transition-colors w-full h-full">
+<span class="material-symbols-outlined mb-1">call</span>
+<span class="font-label-md text-label-md">Call</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-none p-2 w-full h-full transform scale-90 duration-100 brutalist-border">
+<span class="material-symbols-outlined mb-1">location_on</span>
+<span class="font-label-md text-label-md">Location</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary hover:text-on-secondary transition-colors w-full h-full">
+<span class="material-symbols-outlined mb-1">chat</span>
+<span class="font-label-md text-label-md">WhatsApp</span>
+</button>
+</nav>
+<!-- Footer (Docked below main canvas on desktop, above bottom nav on mobile) -->
+<footer class="w-full flex flex-col items-center gap-4 py-8 px-margin-mobile mt-auto bg-surface-container-lowest border-t-8 border-primary repeating-linear-gradient-45 md:pl-80 relative z-20 pb-24 md:pb-8">
+<div class="bg-surface-container-lowest p-6 brutalist-border w-full max-w-4xl text-center">
+<h3 class="font-headline-md text-primary mb-4 uppercase">Stop Burgers &amp; Pizza</h3>
+<div class="flex flex-wrap justify-center gap-6 mb-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Terms</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Allergens</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Safety</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Privacy</a>
+</div>
+<p class="font-label-md text-label-md text-on-surface opacity-70 uppercase tracking-widest">
+                © 2024 CONSTRUCTION ZONE MENU - HARSH LINES ONLY
+            </p>
+</div>
+</footer>
+</body></html>

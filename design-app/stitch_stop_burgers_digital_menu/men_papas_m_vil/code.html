@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIZZA GRANDE - FRIES</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Oswald:wght@400;700&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#9c8f79",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-on-surface": "#33302d",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#ffe3d3",
+                        "surface-tint": "#f9bd21",
+                        "secondary-container": "#a74f00",
+                        "surface": "#151311",
+                        "primary": "#ffc94f",
+                        "on-tertiary-container": "#93000a",
+                        "surface-container-low": "#1d1b19",
+                        "on-background": "#e8e1dd",
+                        "on-surface": "#e8e1dd",
+                        "surface-container-lowest": "#100e0c",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container-high": "#2c2927",
+                        "primary-fixed-dim": "#f9bd21",
+                        "surface-dim": "#151311",
+                        "inverse-surface": "#e8e1dd",
+                        "secondary-fixed-dim": "#ffb689",
+                        "tertiary-container": "#ff9a8f",
+                        "on-primary-fixed": "#261a00",
+                        "surface-bright": "#3c3936",
+                        "on-secondary-fixed": "#311300",
+                        "primary-fixed": "#ffdfa0",
+                        "surface-container-highest": "#373432",
+                        "background": "#151311",
+                        "error-container": "#93000a",
+                        "secondary": "#ffb689",
+                        "outline-variant": "#4f4633",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#d3c5ac",
+                        "surface-container": "#211f1d",
+                        "on-tertiary": "#690005",
+                        "tertiary": "#ffc2bb",
+                        "on-error": "#690005",
+                        "on-primary-container": "#5c4300",
+                        "tertiary-fixed": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-primary": "#402d00",
+                        "on-tertiary-fixed-variant": "#93000a",
+                        "inverse-primary": "#795900",
+                        "surface-variant": "#373432",
+                        "on-secondary-fixed-variant": "#743500",
+                        "primary-container": "#e6ac00",
+                        "on-secondary": "#512300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "hazard-stripe-width": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-md": ["Anton"],
+                        "body-lg": ["Oswald"],
+                        "headline-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "label-xl": ["Anton"],
+                        "body-md": ["Oswald"],
+                        "headline-xl": ["Anton"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-xl": ["28px", { "lineHeight": "1", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            background-image: url('https://www.transparenttextures.com/patterns/dark-wood.png');
+        }
+        
+        /* Utility for Material Icons */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Brutalist Hard Shadows */
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        
+        .hard-shadow-sm {
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+
+        /* Hazard Stripe Backgrounds */
+        .bg-hazard-bottom {
+            background: repeating-linear-gradient(
+                -45deg,
+                #ffc94f,
+                #ffc94f 10px,
+                #151311 10px,
+                #151311 20px
+            );
+        }
+        
+        /* Screw Head Accents */
+        .screw-corner {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e8e1dd, #9c8f79);
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.5), inset -1px -1px 2px rgba(0,0,0,0.5), 1px 1px 1px #000;
+        }
+        .screw-tl { top: 4px; left: 4px; }
+        .screw-tr { top: 4px; right: 4px; }
+        .screw-bl { bottom: 4px; left: 4px; }
+        .screw-br { bottom: 4px; right: 4px; }
+        
+        .dotted-leader {
+            flex-grow: 1;
+            border-bottom: 2px dotted theme('colors.outline');
+            margin: 0 8px;
+            position: relative;
+            top: -6px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pb-24 md:pb-0 md:pl-72 pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex flex-col pt-2 pb-4 px-margin-mobile bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')] bg-surface border-b-4 border-primary shadow-[0_4px_0_0_#000000]">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto">
+<button class="text-on-surface-variant hover:bg-outline-variant p-2 rounded-DEFAULT md:hidden">
+<span class="material-symbols-outlined" data-weight="fill">grid_view</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-primary tracking-wide">PIZZA GRANDE (06/08)</h1>
+<button class="text-on-surface-variant hover:bg-outline-variant p-2 rounded-DEFAULT">
+<span class="material-symbols-outlined" data-weight="fill">search</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<nav class="hidden md:flex flex-col w-72 h-full py-8 fixed top-0 left-0 z-40 bg-surface-container-highest dark:bg-surface-container-highest rounded-r-none border-l-4 border-outline bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] shadow-[-8px_0_0_0_#000000]">
+<div class="px-6 mb-8 mt-16">
+<h2 class="font-headline-lg text-primary">MENU CATEGORIES</h2>
+</div>
+<div class="flex flex-col flex-1 overflow-y-auto">
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">local_pizza</span>
+                PIZZAS
+            </a>
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">lunch_dining</span>
+                BURGERS
+            </a>
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">detector</span>
+                HOT DOGS
+            </a>
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">stream</span>
+                CHICKEN
+            </a>
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">fastfood</span>
+                SNACKS
+            </a>
+<a class="flex items-center px-6 py-4 bg-primary text-on-primary font-bold border-2 border-on-surface font-label-xl text-label-xl transform scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">restaurant</span>
+                FRIES
+            </a>
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">spoke</span>
+                PASTAS
+            </a>
+<a class="flex items-center px-6 py-4 text-on-surface border-b border-outline-variant hover:bg-primary-container font-label-xl text-label-xl" href="#">
+<span class="material-symbols-outlined mr-4" data-weight="fill">confirmation_number</span>
+                PROMOS
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<!-- Category Header -->
+<div class="flex flex-col md:flex-row items-center gap-8 mb-12">
+<div class="w-48 h-48 md:w-64 md:h-64 flex-shrink-0 relative border-4 border-black rounded-xl overflow-hidden hard-shadow bg-primary flex items-center justify-center p-4">
+<img class="w-full h-full object-contain filter drop-shadow-xl" data-alt="A graphic illustration of a box of french fries on a bright danger yellow background. The style is bold, graphic, and industrial, reminiscent of high-contrast warning signage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPdeAxYjaLKtpaPnPGI3gesZOKIRgha68Y6coE0SMX4RRxDBbhqQ4jytFN_SGOD1E1hpEbByMeZ3Z6pP3tuO2uhSWjpCVvjdS9YdGCAASC4BUmrxgf7M-O3_MELeJVt-TGNk5cbdWI2zqhIuuySKX2-AQlF50LW9nk-8MjxFpYyIlZlnGC7NyV5fLHhI80YytdDYQf9wbQS3iqY_cwPF35WnO9CnAaI81931gDwVs6ru15OXj2PcQhVjOpVLPFdGDkIQs"/>
+<!-- Screws -->
+<div class="screw-corner screw-tl"></div>
+<div class="screw-corner screw-tr"></div>
+<div class="screw-corner screw-bl"></div>
+<div class="screw-corner screw-br"></div>
+</div>
+<div class="text-center md:text-left flex-1">
+<h2 class="font-headline-xl text-headline-xl text-primary drop-shadow-[0_4px_4px_rgba(0,0,0,1)] uppercase tracking-wider">FRIES</h2>
+<div class="h-2 w-full max-w-xs mt-4 bg-hazard-bottom border border-black mx-auto md:mx-0"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+<!-- Francesas Section -->
+<section class="bg-surface-container border border-black p-6 rounded-DEFAULT hard-shadow relative">
+<div class="screw-corner screw-tl"></div>
+<div class="screw-corner screw-tr"></div>
+<div class="screw-corner screw-bl"></div>
+<div class="screw-corner screw-br"></div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 uppercase border-b-2 border-primary inline-block pb-1">FRANCESAS</h3>
+<div class="flex flex-col gap-6">
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">FRANCESAS</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$49</span>
+</div>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">FRANCESAS, PIMIENTA LIMON O PARMESANO</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$59</span>
+</div>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">FRANCESAS STOP</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$75</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Francesas, tocino y chedar.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">FRANCESAS SUPER STOP</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$99</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Francesas, tocino, carne molida, jalapeños y chedar.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">FRANCESAS DE LA CASA</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$129</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Francesas, tocino, champiñón, piña, mezcla de quesos gratinados, chedar.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">FRANCESAS BOLONESA</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$139</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Francesas, carne boloñesa, chedar, parmesano, xalapeño.)</p>
+</div>
+</div>
+</section>
+<!-- Gajos & Specialties Section -->
+<div class="flex flex-col gap-8 md:gap-12">
+<!-- Gajos de Papa -->
+<section class="bg-surface-container border border-black p-6 rounded-DEFAULT hard-shadow relative">
+<div class="screw-corner screw-tl"></div>
+<div class="screw-corner screw-tr"></div>
+<div class="screw-corner screw-bl"></div>
+<div class="screw-corner screw-br"></div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 uppercase border-b-2 border-primary inline-block pb-1">GAJOS DE PAPA</h3>
+<div class="flex flex-col gap-6">
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">GAJOS DE PAPA</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$59</span>
+</div>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">GAJOS DE PAPA, PIMIENTA LIMON O PARMESANO</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$69</span>
+</div>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">GAJOS DE PAPA STOP</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$85</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Gajos, tocino y chedar.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">GAJOS DE PAPA SUPER STOP</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$109</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Gajos, tocino, carne molida, jalapeños y chedar.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">GAJOS DE PAPA DE LA CASA</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$139</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Gajos, tocino, champiñón, piña, mezcla de quesos gratinados, chedar.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-primary mb-1">
+<span class="uppercase group-hover:text-white transition-colors">GAJOS DE PAPA BOLONESA</span>
+<div class="dotted-leader"></div>
+<span class="bg-error text-on-error px-2 py-1 rounded-sm border border-black hard-shadow-sm">$149</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">(Gajos, carne boloñesa, chedar, parmesano, xalapeño.)</p>
+</div>
+</div>
+</section>
+<!-- Specialties (Highlighted) -->
+<section class="bg-primary border-4 border-black p-6 rounded-DEFAULT hard-shadow relative">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')] opacity-50 mix-blend-multiply"></div>
+<div class="screw-corner screw-tl"></div>
+<div class="screw-corner screw-tr"></div>
+<div class="screw-corner screw-bl"></div>
+<div class="screw-corner screw-br"></div>
+<div class="relative z-10">
+<div class="flex flex-col gap-6">
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-on-primary mb-1">
+<span class="uppercase group-hover:text-black transition-colors font-black">SALCHIPAPAS</span>
+<div class="flex-grow border-b-2 border-black border-dashed mx-2 mb-2"></div>
+<span class="bg-black text-primary px-3 py-1 rounded-sm border-2 border-black hard-shadow-sm text-headline-md font-headline-md">$99</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary font-bold">(Francesas, salchicha, chedar, Catsup y mayonesa.)</p>
+</div>
+<!-- Item -->
+<div class="group">
+<div class="flex items-end justify-between font-headline-md text-headline-md text-on-primary mb-1 mt-4">
+<span class="uppercase group-hover:text-black transition-colors font-black">BUFALO FRIES</span>
+<div class="flex-grow border-b-2 border-black border-dashed mx-2 mb-2"></div>
+<span class="bg-black text-primary px-3 py-1 rounded-sm border-2 border-black hard-shadow-sm text-headline-md font-headline-md">$139</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary font-bold">(Francesas, orden de Boneless bañados en salsa búfalo o de tu elección, ranch y chedar.)</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-2 bg-hazard-bottom border-t border-black"></div>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 bg-surface-container dark:bg-surface-container h-20 border-t-4 border-primary bg-[repeating-linear-gradient(45deg,#ffc94f,#ffc94f_10px,#151311_10px,#151311_20px)] shadow-[0_-4px_0_0_#000000]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant w-full hover:brightness-110">
+<span class="material-symbols-outlined" data-weight="fill">call</span>
+<span class="font-label-md text-label-md mt-1">CALL</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant w-full hover:brightness-110">
+<span class="material-symbols-outlined" data-weight="fill">location_on</span>
+<span class="font-label-md text-label-md mt-1">LOCATION</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant w-full hover:brightness-110">
+<span class="material-symbols-outlined" data-weight="fill">chat</span>
+<span class="font-label-md text-label-md mt-1">WHATSAPP</span>
+</button>
+</nav>
+</body></html>

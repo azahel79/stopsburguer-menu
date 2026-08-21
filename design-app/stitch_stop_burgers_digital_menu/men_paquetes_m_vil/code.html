@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIZZA GRANDE - Paquetes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@700&amp;family=Oswald:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#9c8f79",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-on-surface": "#33302d",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#ffe3d3",
+                        "surface-tint": "#f9bd21",
+                        "secondary-container": "#a74f00",
+                        "surface": "#151311",
+                        "primary": "#ffc94f",
+                        "on-tertiary-container": "#93000a",
+                        "surface-container-low": "#1d1b19",
+                        "on-background": "#e8e1dd",
+                        "on-surface": "#e8e1dd",
+                        "surface-container-lowest": "#100e0c",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container-high": "#2c2927",
+                        "primary-fixed-dim": "#f9bd21",
+                        "surface-dim": "#151311",
+                        "inverse-surface": "#e8e1dd",
+                        "secondary-fixed-dim": "#ffb689",
+                        "tertiary-container": "#ff9a8f",
+                        "on-primary-fixed": "#261a00",
+                        "surface-bright": "#3c3936",
+                        "on-secondary-fixed": "#311300",
+                        "primary-fixed": "#ffdfa0",
+                        "surface-container-highest": "#373432",
+                        "background": "#151311",
+                        "error-container": "#93000a",
+                        "secondary": "#ffb689",
+                        "outline-variant": "#4f4633",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#d3c5ac",
+                        "surface-container": "#211f1d",
+                        "on-tertiary": "#690005",
+                        "tertiary": "#ffc2bb",
+                        "on-error": "#690005",
+                        "on-primary-container": "#5c4300",
+                        "tertiary-fixed": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-primary": "#402d00",
+                        "on-tertiary-fixed-variant": "#93000a",
+                        "inverse-primary": "#795900",
+                        "surface-variant": "#373432",
+                        "on-secondary-fixed-variant": "#743500",
+                        "primary-container": "#e6ac00",
+                        "on-secondary": "#512300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "hazard-stripe-width": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-md": ["Anton"],
+                        "body-lg": ["Oswald"],
+                        "headline-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "label-xl": ["Anton"],
+                        "body-md": ["Oswald"],
+                        "headline-xl": ["Anton"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-xl": ["28px", { "lineHeight": "1", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            background-image: url('https://www.transparenttextures.com/patterns/brushed-alum.png');
+            background-blend-mode: overlay;
+        }
+        .hazard-stripe {
+            background: repeating-linear-gradient(45deg, #ffc94f, #ffc94f 10px, #151311 10px, #151311 20px);
+        }
+        .bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: theme('colors.surface-bright');
+            border: 1px solid #000;
+            border-radius: 50%;
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.3), inset -1px -1px 2px rgba(0,0,0,0.5);
+        }
+        .bolt::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 1px;
+            background-color: #000;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex flex-col pt-2 pb-4 px-margin-mobile bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')] bg-surface dark:bg-surface border-b-4 border-primary shadow-[0_4px_0_0_#000000]">
+<div class="flex justify-between items-center w-full">
+<button class="p-2 text-primary hover:bg-outline-variant transition-transform translate-y-1">
+<span class="material-symbols-outlined" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-primary tracking-tight">PIZZA GRANDE (8/08)</h1>
+<button class="p-2 text-on-surface-variant hover:bg-outline-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="search" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-margin-mobile max-w-7xl mx-auto">
+<!-- Category Header -->
+<div class="relative w-full mb-8 flex justify-center mt-4">
+<div class="absolute inset-0 hazard-stripe opacity-20 -z-10"></div>
+<div class="flex flex-col items-center gap-4 relative z-10 p-4 border-4 border-primary bg-surface-container shadow-[4px_4px_0_0_#000000]">
+<div class="bolt top-2 left-2"></div>
+<div class="bolt top-2 right-2"></div>
+<div class="bolt bottom-2 left-2"></div>
+<div class="bolt bottom-2 right-2"></div>
+<img alt="Paquetes Icon" class="w-32 h-32 object-contain" data-alt="A highly detailed industrial 3D render of a fast food combo meal icon, featuring a burger, slice of pizza, and a drink cup with a straw. The icon is styled like a metallic warning sign with a bright yellow background, thick black borders, and silver screw heads in the corners. The lighting is harsh and dramatic, creating strong highlights on the metallic surfaces against a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwr8fxoX-UBCSLF93YQ3oa2fS0lXRPQP8TnMNXymnDICIHZNteth5Vl05HZmIiiqMXKH2Y0039mGYUp43TyeJxOQWw2nF5-zgrB4DbgYJhG-eWvZxiL_kieFeDr3R9j_Vp-ghlmyFWZdjbdy3m33JDJDsOYAb__o9UGJigZC6rcq1vOx3ygEQYqHOg6aLAGPrOvPL0UeOyFea4ZpcCm_qDe9Cmu1yD93NqlgC126lBYjjbFEoFBVFu-bOzhaY_nwB6XoA"/>
+<h2 class="font-headline-xl text-headline-xl text-primary uppercase tracking-widest drop-shadow-[2px_2px_0_#000000]">PAQUETES</h2>
+</div>
+</div>
+<!-- Combo Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Hamburguesa clásica</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$115</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Hamburguesa especialidad</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$135</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Boneless o alitas</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$125</span>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Kilo de Boneless</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$459</span>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Kilo de alitas</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$315</span>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] border-b-4 border-b-error">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Hot dog clásico</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$125</span>
+</div>
+</article>
+<!-- Card 7 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] border-b-4 border-b-error">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Hot dog especialidad</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$139</span>
+</div>
+</article>
+<!-- Card 8 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Pizza clásica</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$199</span>
+</div>
+</article>
+<!-- Card 9 -->
+<article class="relative bg-surface-container border border-black shadow-[4px_4px_0_0_#000000] p-4 flex justify-between items-center bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<div class="bolt top-1 left-1"></div>
+<div class="bolt top-1 right-1"></div>
+<div class="bolt bottom-1 left-1"></div>
+<div class="bolt bottom-1 right-1"></div>
+<div class="flex-1 pr-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">2 pizzas clásicas</h3>
+<p class="font-body-md text-on-surface-variant">papas y refresco</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center bg-primary rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000]">
+<span class="font-headline-md text-headline-md text-on-primary-fixed">$299</span>
+</div>
+</article>
+</div>
+<!-- Footnote -->
+<div class="mt-8 text-center p-4 bg-error-container border border-on-error-container shadow-[4px_4px_0_0_#000000]">
+<p class="font-label-md text-label-md text-on-error-container uppercase">NOTA *NO APLICA CON PIZZA DE BONELESS</p>
+</div>
+<!-- Promotional Image Row -->
+<div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-cover bg-center w-full h-32 border-2 border-outline-variant" data-alt="A close up, high quality studio photo of a cold can of Coca-Cola covered in condensation. The can is placed on a dark, textured metallic surface. The lighting is moody and dramatic, emphasizing the red color of the can and the water droplets. Urban gritty aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7DSdTkaERJjnWTBNXR_4MoFKHf03-Yq_dQ76GSL9n4elrL8X_oRX5vMp7NlcO4sEPXihIXlxynT124_TbnUSOhFXCL85HxvMnmoQA5xSYPOL2XEkrgKkzC6-lrqDjzIFZZLUGpe3nHZGNf46GhhXbZncitLeJV12VvoTRBD8oGdVQ6JgcjV3_gil5c3cTzTMKnPaNDUOrDSEL-Qdt6xbrYm0oH9vFnL-pTa04JRgrOtHKDj-kZM2X2Q')"></div>
+<div class="bg-cover bg-center w-full h-32 border-2 border-outline-variant" data-alt="A delicious looking, towering specialty burger with a toasted sesame bun, fresh lettuce, and melting cheese, accompanied by a pile of golden crispy french fries. Photographed against a dark, industrial background with high contrast, dramatic lighting. A small branded flag is stuck into the top of the bun." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2CPTj2RjzQiwtnH2nFVlniWLFDILj6Fm3_zSYcr_9sxe7apz2nNFGpBzt3IEf_FY0t_JNUSIcrOXwrcPttz0-xYTvUUXBOhmvjpdnpFRwAtyc0q9KGFsRvqKdG8Va-3cXxaJsr38OH3EKnjJfgwEq0kx8urLWofD2TubieV3ZYwG9XX8J4qJaTgIOGANZsCoLcDibE0oT0cMg6DPHYTUkjmwqfDtyEXr5ZIpVluX5Km4MjioC-q5Zjw')"></div>
+<div class="bg-cover bg-center w-full h-32 border-2 border-outline-variant" data-alt="A mouth-watering loaded hot dog in a soft bun, covered in melted cheddar cheese, crumbles of bright red spicy chips, and a zigzag of creamy sauce. Beside it are crispy french fries. Dark, textured background with bright, appetizing lighting focused on the food." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDIVXwhCmV7px88NpobHu7sMIGsVQmTFsJfKSuIeyVJPIxtdgvLp_yUGM_EUdh8eulxXKF4ysY51YTbKkDM57-fj6NtMgwixRai7W5IB5EIDDXFq2yh-b_AzDg1ZgC_nbsnM7ryA9df4vllglm0LwmRMljJMB8kw3KHbyH2IroNyZUZgqiZ4ATei-6hE1QrC0Rgee18DrEuhZXCoSw8O0ectZJg-hDGYewJPnAOPz7cFd-Bk_4OOWV7og')"></div>
+<div class="bg-cover bg-center w-full h-32 border-2 border-outline-variant" data-alt="A bag of Flamin' Hot Cheetos snacks spilling slightly onto a dark metallic surface. The bright red and yellow packaging contrasts sharply with the gritty, industrial background. High key lighting on the snack bag to make it pop." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhlAXH6W8TeAEpniRYrEKsKBlNv-IsaA8LElHXM2FsqN2UCKOUeOCVaH6ci8KlG98EPESwyRQcB0viIa3zXLAxUJ4VV4aZi3yE-YoxHCXkyHGjukr1_NlXJUYpQUhEvHlkTFFLqm098Phdb8rCW5xTySt6ydsfaK6C_87iYS1u48ZOoCx0_vBofn2u2SsTHosMulfXRu4Ktxqu_ZmhDaXQs8lrZSR_9IkbwlVEGZvfgj3-8Gj0dtAoAQ')"></div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 bg-surface-container dark:bg-surface-container border-t-4 border-primary bg-[repeating-linear-gradient(45deg,#ffc94f,#ffc94f_10px,#151311_10px,#151311_20px)] shadow-[0_-4px_0_0_#000000] h-20 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant hover:brightness-110 flex-1" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="call">call</span>
+<span class="font-label-md text-label-md">CALL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant hover:brightness-110 flex-1" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="location_on">location_on</span>
+<span class="font-label-md text-label-md">LOCATION</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant hover:brightness-110 flex-1" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="chat">chat</span>
+<span class="font-label-md text-label-md">WHATSAPP</span>
+</a>
+</nav>
+</body></html>

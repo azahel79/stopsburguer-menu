@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hamburguesas - Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@700&amp;family=Oswald:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#9c8f79",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-on-surface": "#33302d",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#ffe3d3",
+                        "surface-tint": "#f9bd21",
+                        "secondary-container": "#a74f00",
+                        "surface": "#151311",
+                        "primary": "#ffc94f",
+                        "on-tertiary-container": "#93000a",
+                        "surface-container-low": "#1d1b19",
+                        "on-background": "#e8e1dd",
+                        "on-surface": "#e8e1dd",
+                        "surface-container-lowest": "#100e0c",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container-high": "#2c2927",
+                        "primary-fixed-dim": "#f9bd21",
+                        "surface-dim": "#151311",
+                        "inverse-surface": "#e8e1dd",
+                        "secondary-fixed-dim": "#ffb689",
+                        "tertiary-container": "#ff9a8f",
+                        "on-primary-fixed": "#261a00",
+                        "surface-bright": "#3c3936",
+                        "on-secondary-fixed": "#311300",
+                        "primary-fixed": "#ffdfa0",
+                        "surface-container-highest": "#373432",
+                        "background": "#151311",
+                        "error-container": "#93000a",
+                        "secondary": "#ffb689",
+                        "outline-variant": "#4f4633",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#d3c5ac",
+                        "surface-container": "#211f1d",
+                        "on-tertiary": "#690005",
+                        "tertiary": "#ffc2bb",
+                        "on-error": "#690005",
+                        "on-primary-container": "#5c4300",
+                        "tertiary-fixed": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-primary": "#402d00",
+                        "on-tertiary-fixed-variant": "#93000a",
+                        "inverse-primary": "#795900",
+                        "surface-variant": "#373432",
+                        "on-secondary-fixed-variant": "#743500",
+                        "primary-container": "#e6ac00",
+                        "on-secondary": "#512300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "hazard-stripe-width": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-md": ["Anton"],
+                        "body-lg": ["Oswald"],
+                        "headline-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "label-xl": ["Anton"],
+                        "body-md": ["Oswald"],
+                        "headline-xl": ["Anton"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-xl": ["28px", { "lineHeight": "1", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hazard-bg {
+            background-image: repeating-linear-gradient(45deg, #ffc94f, #ffc94f 10px, #151311 10px, #151311 20px);
+        }
+        .metal-texture {
+            background-color: #1d1b19;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+        }
+        .gritty-texture {
+            background-color: #151311;
+            background-image: url('https://www.transparenttextures.com/patterns/brushed-alum.png');
+        }
+        .rivet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d3c5ac;
+            box-shadow: inset -1px -1px 2px rgba(0,0,0,0.8), 1px 1px 1px rgba(255,255,255,0.2);
+            position: absolute;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md gritty-texture pb-24 pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex flex-col pt-2 pb-4 px-margin-mobile bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')] bg-surface border-b-4 border-primary shadow-[0_4px_0_0_#000000]">
+<div class="flex justify-between items-center w-full">
+<button class="p-2 text-primary hover:bg-outline-variant transition-colors rounded-DEFAULT">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary tracking-tight">HAMBURGUESAS (2/08)</h1>
+<button class="p-2 text-primary hover:bg-outline-variant transition-colors rounded-DEFAULT">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile flex flex-col gap-6 mt-6">
+<!-- Category Header -->
+<div class="relative w-full border-2 border-black bg-surface-container-high p-4 flex flex-col items-center justify-center shadow-[0_4px_0_0_#000000] overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 hazard-bg border-b border-black"></div>
+<div class="rivet top-3 left-3"></div>
+<div class="rivet top-3 right-3"></div>
+<div class="rivet bottom-3 left-3"></div>
+<div class="rivet bottom-3 right-3"></div>
+<img alt="Burger Icon" class="w-32 h-32 object-contain my-2 drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr2vKmDM702PpwCb0KydxkDW_ovhb8qERGGCC0yYGKOCXIr_Vo0okOYdYm80E6yf0ld-Uk9eMEw6HUvRczHCnbA3q7wnYvcCv8iVqQ95QeHnNBrkhwXQlfnlfZ_Bs2ZK0-MuiGr_oVKEPdzkMRr9eoW2Cy3uvcCWw9um1Aoa5c-daSbLh10nweRoCinMgixutE-DKVOzMvLLeyrNhpR0kkmP_q9gtO9csXZX2WuPzt8GHGTo2QaXmDPfswpXr2ZlBQ1Ic"/>
+<div class="absolute bottom-0 left-0 w-full h-2 hazard-bg border-t border-black"></div>
+</div>
+<!-- Section: Clasica -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary uppercase border-l-8 border-primary pl-3 bg-surface-container-highest py-1 shadow-[4px_4px_0_0_#000000]">
+                HAMBURGUESA CLASICA
+            </h2>
+<div class="grid grid-cols-1 gap-4">
+<!-- Item -->
+<div class="relative bg-surface-container-low border border-outline-variant p-4 flex justify-between items-start metal-texture shadow-[0_4px_0_0_#000000]">
+<div class="flex flex-col pr-12">
+<h3 class="font-headline-md text-headline-md text-primary uppercase mb-1">Sencilla</h3>
+<p class="text-on-surface-variant font-body-md leading-tight">Carne, Vegetales y Queso Americano</p>
+</div>
+<div class="absolute top-4 right-4 bg-error text-on-error font-headline-md text-headline-md w-12 h-12 flex items-center justify-center rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000] rotate-12">
+                        $69
+                    </div>
+</div>
+<!-- Item -->
+<div class="relative bg-surface-container-low border border-outline-variant p-4 flex justify-between items-start metal-texture shadow-[0_4px_0_0_#000000]">
+<div class="flex flex-col pr-12">
+<h3 class="font-headline-md text-headline-md text-primary uppercase mb-1">HAWAIANA</h3>
+<p class="text-on-surface-variant font-body-md leading-tight">Carne, Vegetales, Jamón, Piña, Queso Americano y Queso manchego</p>
+</div>
+<div class="absolute top-4 right-4 bg-error text-on-error font-headline-md text-headline-md w-12 h-12 flex items-center justify-center rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000] rotate-12">
+                        $75
+                    </div>
+</div>
+<!-- Item -->
+<div class="relative bg-surface-container-low border border-outline-variant p-4 flex justify-between items-start metal-texture shadow-[0_4px_0_0_#000000]">
+<div class="flex flex-col pr-12">
+<h3 class="font-headline-md text-headline-md text-primary uppercase mb-1">TOCINO BBQ</h3>
+<p class="text-on-surface-variant font-body-md leading-tight">Carne, Vegetales, Tocino, Salsa Bbq Queso Americano y Queso manchego</p>
+</div>
+<div class="absolute top-4 right-4 bg-error text-on-error font-headline-md text-headline-md w-12 h-12 flex items-center justify-center rounded-full border-2 border-black shadow-[2px_2px_0_0_#000000] rotate-12">
+                        $75
+                    </div>
+</div>
+</div>
+</section>
+<!-- Section: Especiales -->
+<section class="flex flex-col gap-4 mt-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary uppercase border-l-8 border-primary pl-3 bg-surface-container-highest py-1 shadow-[4px_4px_0_0_#000000]">
+                HAMBURGUESAS ESPECIALES
+            </h2>
+<div class="grid grid-cols-1 gap-4">
+<!-- Item -->
+<div class="relative bg-surface-container border border-outline p-4 flex flex-col metal-texture shadow-[0_4px_0_0_#000000]">
+<div class="flex justify-between items-start w-full">
+<div class="flex flex-col pr-16">
+<h3 class="font-headline-md text-headline-md text-primary uppercase mb-1">DOBLE</h3>
+<p class="text-on-surface-variant font-body-md leading-tight">Doble Carne, Vegetales Doble Queso Americano y Queso Manchego</p>
+</div>
+<div class="absolute top-4 right-4 bg-error text-on-error font-headline-md text-headline-md px-3 py-1 flex items-center justify-center border-2 border-black shadow-[2px_2px_0_0_#000000] -rotate-6">
+                            $95
+                        </div>
+</div>
+</div>
+<!-- Item -->
+<div class="relative bg-surface-container border border-outline p-4 flex flex-col metal-texture shadow-[0_4px_0_0_#000000]">
+<div class="flex justify-between items-start w-full">
+<div class="flex flex-col pr-16">
+<h3 class="font-headline-md text-headline-md text-primary uppercase mb-1">SUPER STOP</h3>
+<p class="text-on-surface-variant font-body-md leading-tight">Carne, Vegetales, Jamón, Salchicha Norteña, Tocino, Queso Americano y Queso manchego</p>
+</div>
+<div class="absolute top-4 right-4 bg-error text-on-error font-headline-md text-headline-md px-3 py-1 flex items-center justify-center border-2 border-black shadow-[2px_2px_0_0_#000000] rotate-3">
+                            $95
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Note -->
+<div class="mt-4 p-4 border border-outline-variant bg-surface-container-lowest text-center">
+<p class="font-label-md text-label-md text-primary uppercase">
+                *Vegetales (lechuga, jitomate, cebolla, pepinillos, jalapeño)
+            </p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 h-20 bg-surface-container border-t-4 border-primary bg-[repeating-linear-gradient(45deg,#ffc94f,#ffc94f_10px,#151311_10px,#151311_20px)] shadow-[0_-4px_0_0_#000000]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant hover:brightness-110 flex-1">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">call</span>
+<span class="font-label-md text-label-md">CALL</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-low rounded-xl mx-1 my-2 h-14 border border-outline-variant hover:brightness-110 flex-1">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-md text-label-md">LOCATION</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl mx-1 my-2 h-14 border-2 border-black scale-90 transition-all duration-75 flex-1 shadow-[0_2px_0_0_#000000]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">local_pizza</span>
+<span class="font-label-md text-label-md font-black">MENU</span>
+</button>
+</nav>
+</body></html>
